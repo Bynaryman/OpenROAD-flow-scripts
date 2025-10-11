@@ -20,6 +20,43 @@ if { ![env_var_exists_and_non_empty FOOTPRINT] } {
 
 set global_placement_args {}
 
+# Enable GPL debug mode for movie frame generation if GPL_FILM environment variable is set
+if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
+  puts "Enabling GPL debug mode for aesthetic movie frame generation..."
+
+  # Build debug command with optional sonification
+  set debug_args [list -pause 1 -update 1]
+
+  # Enable sonification if GPL_SONIFICATION is set
+  if { [info exists ::env(GPL_SONIFICATION)] && $::env(GPL_SONIFICATION) == "1" } {
+    puts "Enabling electromagnetic field sonification..."
+    lappend debug_args -enable_sonification
+
+    # Optional: custom audio file path
+    if { [info exists ::env(GPL_AUDIO_FILE)] } {
+      lappend debug_args -audio_file $::env(GPL_AUDIO_FILE)
+      puts "  Audio output: $::env(GPL_AUDIO_FILE)"
+    } else {
+      lappend debug_args -audio_file "/tmp/placement_audio.wav"
+      puts "  Audio output: /tmp/placement_audio.wav"
+    }
+
+    # Optional: custom sample rate (default: 44100 Hz)
+    if { [info exists ::env(GPL_AUDIO_SAMPLE_RATE)] } {
+      lappend debug_args -audio_sample_rate $::env(GPL_AUDIO_SAMPLE_RATE)
+      puts "  Sample rate: $::env(GPL_AUDIO_SAMPLE_RATE) Hz"
+    }
+
+    # Optional: custom duration per iteration (default: 0.1 seconds)
+    if { [info exists ::env(GPL_AUDIO_DURATION)] } {
+      lappend debug_args -audio_duration $::env(GPL_AUDIO_DURATION)
+      puts "  Duration per iteration: $::env(GPL_AUDIO_DURATION) seconds"
+    }
+  }
+
+  global_placement_debug {*}$debug_args
+}
+
 # Parameters for routability mode in global placement
 append_env_var global_placement_args GPL_ROUTABILITY_DRIVEN -routability_driven 0
 
