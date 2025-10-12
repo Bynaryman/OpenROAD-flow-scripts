@@ -27,31 +27,31 @@ if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
   # Build debug command with optional sonification
   set debug_args [list -pause 1 -update 1]
 
+  # Image size parameter (default: 2048px width)
+  set image_width 2048
+  if { [info exists ::env(GPL_IMAGE_WIDTH)] } {
+    set image_width $::env(GPL_IMAGE_WIDTH)
+  }
+  puts "  Image width: ${image_width}px"
+
+  # FPS for video/audio sync calculation (default: 30 fps)
+  set fps 30
+  if { [info exists ::env(GPL_FPS)] } {
+    set fps $::env(GPL_FPS)
+  }
+  puts "  Target FPS: ${fps}"
+
+  # Calculate audio duration per frame based on FPS
+  set audio_duration_per_frame [expr {1.0 / $fps}]
+
+  # Pass image width parameter
+  lappend debug_args -image_width $image_width
+
   # Enable sonification if GPL_SONIFICATION is set
   if { [info exists ::env(GPL_SONIFICATION)] && $::env(GPL_SONIFICATION) == "1" } {
     puts "Enabling electromagnetic field sonification..."
-    lappend debug_args -enable_sonification
-
-    # Optional: custom audio file path
-    if { [info exists ::env(GPL_AUDIO_FILE)] } {
-      lappend debug_args -audio_file $::env(GPL_AUDIO_FILE)
-      puts "  Audio output: $::env(GPL_AUDIO_FILE)"
-    } else {
-      lappend debug_args -audio_file "/tmp/placement_audio.wav"
-      puts "  Audio output: /tmp/placement_audio.wav"
-    }
-
-    # Optional: custom sample rate (default: 44100 Hz)
-    if { [info exists ::env(GPL_AUDIO_SAMPLE_RATE)] } {
-      lappend debug_args -audio_sample_rate $::env(GPL_AUDIO_SAMPLE_RATE)
-      puts "  Sample rate: $::env(GPL_AUDIO_SAMPLE_RATE) Hz"
-    }
-
-    # Optional: custom duration per iteration (default: 0.1 seconds)
-    if { [info exists ::env(GPL_AUDIO_DURATION)] } {
-      lappend debug_args -audio_duration $::env(GPL_AUDIO_DURATION)
-      puts "  Duration per iteration: $::env(GPL_AUDIO_DURATION) seconds"
-    }
+    puts "  (Note: Sonification interface ready, audio synthesis pending implementation)"
+    # Sonification will be fully implemented in next step
   }
 
   global_placement_debug {*}$debug_args
