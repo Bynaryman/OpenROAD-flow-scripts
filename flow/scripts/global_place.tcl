@@ -41,6 +41,9 @@ if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
   }
   puts "  Target FPS: ${fps}"
 
+  # Store FPS as global variable for C++ code to access
+  set ::gpl_fps $fps
+
   # Calculate audio duration per frame based on FPS
   set audio_duration_per_frame [expr {1.0 / $fps}]
 
@@ -50,8 +53,8 @@ if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
   # Enable sonification if GPL_SONIFICATION is set
   if { [info exists ::env(GPL_SONIFICATION)] && $::env(GPL_SONIFICATION) == "1" } {
     puts "Enabling electromagnetic field sonification..."
-    puts "  (Note: Sonification interface ready, audio synthesis pending implementation)"
-    # Sonification will be fully implemented in next step
+    puts "  Audio will be generated frame-by-frame with duration=${audio_duration_per_frame}s per frame"
+    puts "  Output: /tmp/movie/audio*.wav files (one per iteration)"
   }
 
   global_placement_debug {*}$debug_args
