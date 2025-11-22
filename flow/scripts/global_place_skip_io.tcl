@@ -1,6 +1,6 @@
 source $::env(SCRIPTS_DIR)/load.tcl
 erase_non_stage_variables place
-load_design 2_floorplan.odb 2_floorplan.sdc
+load_design 3_0_place_art.odb 2_floorplan.sdc
 
 if { [env_var_exists_and_non_empty FLOORPLAN_DEF] } {
   puts "FLOORPLAN_DEF is set. Skipping global placement without IOs"

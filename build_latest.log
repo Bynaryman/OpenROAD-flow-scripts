@@ -1,0 +1,10 @@
+find: ‘/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies’: No such file or directory
+[INFO FLW-0028] Compiling with 22 threads.
+[INFO FLW-0027] Saving logs to build_openroad.log
+[INFO FLW-0028] ./build_openroad.sh --local
+[INFO FLW-0002] Updating git submodules.
+error: Your local changes to the following files would be overwritten by checkout:
+	src/gpl/src/graphics.cpp
+Please commit your changes or stash them before you switch branches.
+Aborting
+fatal: Unable to checkout '0064f2d9f38fa32e3e7c0f0009756a7e80244631' in submodule path 'tools/OpenROAD'

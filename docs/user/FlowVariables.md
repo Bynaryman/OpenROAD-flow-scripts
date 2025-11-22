@@ -100,6 +100,15 @@ configuration file.
 | <a name="ADDITIONAL_GDS"></a>ADDITIONAL_GDS| Hardened macro GDS files listed here.| |
 | <a name="ADDITIONAL_LEFS"></a>ADDITIONAL_LEFS| Hardened macro LEF view files listed here. The LEF information of the macros is immutable and used throughout all stages. Stored in the .odb file.| |
 | <a name="ADDITIONAL_LIBS"></a>ADDITIONAL_LIBS| Hardened macro library files listed here. The library information is immutable and used throughout all stages. Not stored in the .odb file.| |
+| <a name="ART_BLOCKAGE_AREA_PCT"></a>ART_BLOCKAGE_AREA_PCT| Percentage of the core bbox covered by the sampled bitmap (0..100).| 20.0|
+| <a name="ART_BLOCKAGE_FLIP_Y"></a>ART_BLOCKAGE_FLIP_Y| Flip the bitmap vertically before sampling to match OpenROAD coordinates.| 1|
+| <a name="ART_BLOCKAGE_GRID"></a>ART_BLOCKAGE_GRID| Grid columns used when sampling ART_BLOCKAGE_IMAGE (rows follow aspect ratio).| 40|
+| <a name="ART_BLOCKAGE_IMAGE"></a>ART_BLOCKAGE_IMAGE| Optional PNG/JPG used to synthesize art blockages before global placement.| |
+| <a name="ART_BLOCKAGE_INVERT"></a>ART_BLOCKAGE_INVERT| Invert the luminance test so dark pixels create blockages.| 0|
+| <a name="ART_BLOCKAGE_MODE"></a>ART_BLOCKAGE_MODE| Blockage type derived from the bitmap (`soft`, `hard`, or `route`).| soft|
+| <a name="ART_BLOCKAGE_PREVIEW"></a>ART_BLOCKAGE_PREVIEW| Override path for the generated art preview PNG.| |
+| <a name="ART_BLOCKAGE_ROUTE_LAYERS"></a>ART_BLOCKAGE_ROUTE_LAYERS| Routing layer list used when ART_BLOCKAGE_MODE=route.| |
+| <a name="ART_BLOCKAGE_THRESHOLD"></a>ART_BLOCKAGE_THRESHOLD| Luminance threshold [0..255]; brighter pixels become blockages unless inverted.| 128|
 | <a name="BLOCKS"></a>BLOCKS| Blocks used as hard macros in a hierarchical flow. Do note that you have to specify block-specific inputs file in the directory mentioned by Makefile.| |
 | <a name="CAP_MARGIN"></a>CAP_MARGIN| Specifies a capacitance margin when fixing max capacitance violations. This option allows you to overfix.| |
 | <a name="CDL_FILES"></a>CDL_FILES| Insert additional Circuit Description Language (`.cdl`) netlist files.| |
@@ -355,6 +364,15 @@ configuration file.
 
 ## place variables
 
+- [ART_BLOCKAGE_AREA_PCT](#ART_BLOCKAGE_AREA_PCT)
+- [ART_BLOCKAGE_FLIP_Y](#ART_BLOCKAGE_FLIP_Y)
+- [ART_BLOCKAGE_GRID](#ART_BLOCKAGE_GRID)
+- [ART_BLOCKAGE_IMAGE](#ART_BLOCKAGE_IMAGE)
+- [ART_BLOCKAGE_INVERT](#ART_BLOCKAGE_INVERT)
+- [ART_BLOCKAGE_MODE](#ART_BLOCKAGE_MODE)
+- [ART_BLOCKAGE_PREVIEW](#ART_BLOCKAGE_PREVIEW)
+- [ART_BLOCKAGE_ROUTE_LAYERS](#ART_BLOCKAGE_ROUTE_LAYERS)
+- [ART_BLOCKAGE_THRESHOLD](#ART_BLOCKAGE_THRESHOLD)
 - [CELL_PAD_IN_SITES_DETAIL_PLACEMENT](#CELL_PAD_IN_SITES_DETAIL_PLACEMENT)
 - [CELL_PAD_IN_SITES_GLOBAL_PLACEMENT](#CELL_PAD_IN_SITES_GLOBAL_PLACEMENT)
 - [EARLY_SIZING_CAP_RATIO](#EARLY_SIZING_CAP_RATIO)
@@ -508,4 +526,3 @@ configuration file.
 - [TAP_CELL_NAME](#TAP_CELL_NAME)
 - [TECH_LEF](#TECH_LEF)
 - [USE_FILL](#USE_FILL)
-

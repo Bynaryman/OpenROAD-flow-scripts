@@ -24,15 +24,21 @@ set global_placement_args {}
 if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
   puts "Enabling GPL debug mode for aesthetic movie frame generation..."
 
-  # Build debug command with optional sonification
-  set debug_args [list -pause 1 -update 1]
+  # Build debug command for frame generation
+  set debug_args [list -pause 1 -update 1 -draw_bins]
 
-  # Image size parameter (default: 2048px width)
-  set image_width 2048
-  if { [info exists ::env(GPL_IMAGE_WIDTH)] } {
-    set image_width $::env(GPL_IMAGE_WIDTH)
+  # Display configuration info
+  if { [info exists ::env(GPL_FILM_WIDTH)] } {
+    puts "  Frame width: $::env(GPL_FILM_WIDTH)px"
+  } else {
+    puts "  Frame width: 2048px (default)"
   }
-  puts "  Image width: ${image_width}px"
+
+  if { [info exists ::env(GPL_FILM_HEIGHT)] } {
+    puts "  Frame height: $::env(GPL_FILM_HEIGHT)px"
+  } else {
+    puts "  Frame height: 1080px (default)"
+  }
 
   # FPS for video/audio sync calculation (default: 30 fps)
   set fps 30
@@ -41,14 +47,8 @@ if { [info exists ::env(GPL_FILM)] && $::env(GPL_FILM) == "1" } {
   }
   puts "  Target FPS: ${fps}"
 
-  # Store FPS as global variable for C++ code to access
-  set ::gpl_fps $fps
-
   # Calculate audio duration per frame based on FPS
   set audio_duration_per_frame [expr {1.0 / $fps}]
-
-  # Pass image width parameter
-  lappend debug_args -image_width $image_width
 
   # Enable sonification if GPL_SONIFICATION is set
   if { [info exists ::env(GPL_SONIFICATION)] && $::env(GPL_SONIFICATION) == "1" } {

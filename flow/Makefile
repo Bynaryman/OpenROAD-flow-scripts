@@ -152,6 +152,11 @@ export FLOW_HOME
 
 include $(FLOW_HOME)/scripts/variables.mk
 
+export STAGE_GDS ?= 3_5_place_dp
+export STAGE_GDS_ODB ?= $(RESULTS_DIR)/$(STAGE_GDS).odb
+export STAGE_GDS_DEF ?= $(RESULTS_DIR)/$(STAGE_GDS).def
+export STAGE_GDS_FILE ?= $(RESULTS_DIR)/$(STAGE_GDS).gds
+
 define GENERATE_ABSTRACT_RULE
 ifeq ($(wildcard $(3)),)
 # There is no unique config.mk for this module, use the shared
@@ -438,7 +443,8 @@ place: $(RESULTS_DIR)/3_place.odb \
 # ==============================================================================
 # STEP 1: Global placement without placed IOs, timing-driven, and routability-driven.
 #-------------------------------------------------------------------------------
-$(eval $(call do-step,3_1_place_gp_skip_io,$(RESULTS_DIR)/2_floorplan.odb $(RESULTS_DIR)/2_floorplan.sdc $(LIB_FILES),global_place_skip_io))
+$(eval $(call do-step,3_0_place_art,$(RESULTS_DIR)/2_floorplan.odb $(RESULTS_DIR)/2_floorplan.sdc $(LIB_FILES),apply_art_blockages))
+$(eval $(call do-step,3_1_place_gp_skip_io,$(RESULTS_DIR)/3_0_place_art.odb $(RESULTS_DIR)/2_floorplan.sdc $(LIB_FILES),global_place_skip_io))
 
 $(eval $(call do-step,3_2_place_iop,$(RESULTS_DIR)/3_1_place_gp_skip_io.odb,io_placement))
 
@@ -464,7 +470,7 @@ $(eval $(call do-copy,3_place,2_floorplan.sdc,,.sdc))
 
 .PHONY: do-place
 do-place:
-	$(UNSET_AND_MAKE) do-3_1_place_gp_skip_io do-3_2_place_iop do-3_3_place_gp do-3_4_place_resized do-3_5_place_dp do-3_place do-3_place.sdc
+	$(UNSET_AND_MAKE) do-3_0_place_art do-3_1_place_gp_skip_io do-3_2_place_iop do-3_3_place_gp do-3_4_place_resized do-3_5_place_dp do-3_place do-3_place.sdc
 
 # Custom repair_timing target after placement  
 $(eval $(call do-step,3_6_place_repair_timing,$(RESULTS_DIR)/3_5_place_dp.odb $(RESULTS_DIR)/3_place.sdc,repair_timing_post_place))  
@@ -673,6 +679,30 @@ do-gds:
 
 $(GDS_FINAL_FILE): $(GDS_MERGED_FILE)
 	cp $< $@
+
+.PHONY: do-gds-stage
+do-gds-stage:
+	@if [ -z "$(strip $(STAGE_GDS))" ]; then \
+	  echo "Set STAGE_GDS=<stage prefix>, e.g. STAGE_GDS=3_5_place_dp make do-gds-stage"; \
+	  exit 1; \
+	fi
+	@if [ ! -f "$(STAGE_GDS_ODB)" ]; then \
+	  echo "Missing $(STAGE_GDS_ODB). Run the corresponding flow stage (e.g. make $(STAGE_GDS))."; \
+	  exit 1; \
+	fi
+	$(UNSET_AND_MAKE) do-klayout_tech do-klayout
+	mkdir -p $(dir $(STAGE_GDS_DEF)) $(LOG_DIR)
+	(ODB_FILE=$(abspath $(STAGE_GDS_ODB)) \
+	 DEF_FILE=$(abspath $(STAGE_GDS_DEF)) \
+	 $(TIME_CMD) $(OPENROAD_CMD) $(SCRIPTS_DIR)/write_def.tcl) 2>&1 | tee $(abspath $(LOG_DIR)/$(STAGE_GDS)_write_def.log)
+	($(TIME_CMD) $(STDBUF_CMD) $(SCRIPTS_DIR)/klayout.sh -zz -rd design_name=$(DESIGN_NAME) \
+	        -rd in_def=$(STAGE_GDS_DEF) \
+	        -rd in_files="$(GDSOAS_FILES) $(WRAPPED_GDSOAS)" \
+	        -rd seal_file="$(SEAL_GDSOAS)" \
+	        -rd out_file=$(STAGE_GDS_FILE) \
+	        -rd tech_file=$(OBJECTS_DIR)/klayout.lyt \
+	        -rd layer_map=$(GDS_LAYER_MAP) \
+	        -r $(UTILS_DIR)/def2stream.py) 2>&1 | tee $(abspath $(LOG_DIR)/$(STAGE_GDS)_stage_gds.log)
 
 .PHONY: drc
 drc: $(REPORTS_DIR)/6_drc.lyrdb

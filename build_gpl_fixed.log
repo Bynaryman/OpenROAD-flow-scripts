@@ -1,0 +1,328 @@
+find: ‘/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies’: No such file or directory
+[INFO FLW-0028] Compiling with 22 threads.
+[INFO FLW-0027] Saving logs to build_openroad.log
+[INFO FLW-0028] ./build_openroad.sh --local --openroad-args -DENABLE_TESTS=OFF
+[INFO FLW-0002] Updating git submodules.
+[INFO FLW-0001] Using local build method. This will create binaries at 'tools/install' unless overwritten.
+[INFO FLW-0018] Compiling OpenROAD.
+[INFO] Using additional CMake parameters from /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/etc/openroad_deps_prefixes.txt
+[INFO] Saving logs to /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/openroad_build.log
+[INFO] ./tools/OpenROAD/etc/Build.sh -dir=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build -threads=22 -cmake= -D CMAKE_INSTALL_PREFIX=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD -D CMAKE_INSTALL_RPATH=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies/lib:/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies/lib64 -D CMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE -DENABLE_TESTS=OFF
+[INFO] Using 22 threads.
+-- OpenROAD version: v2.0-25296-g0064f2d9f3
+-- System name: Linux
+-- Compiler: GNU 15.2.1
+-- Build type: RELEASE
+-- Install prefix: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD
+-- C++ Standard: 17
+-- C++ Standard Required: ON
+-- C++ Extensions: OFF
+-- Performing Test C_COMPILER_SUPPORTS__-std=c++17
+-- Performing Test C_COMPILER_SUPPORTS__-std=c++17 - Failed
+-- Performing Test CXX_COMPILER_SUPPORTS__-std=c++17
+-- Performing Test CXX_COMPILER_SUPPORTS__-std=c++17 - Success
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.7") found components: Interpreter
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- Found SWIG: /usr/bin/swig (found suitable version "4.3.1", minimum required is "4.0")
+-- Using SWIG >= 4.3.1 -flatstaticmethod flag for python
+-- boost: 1.83.0
+-- Found Python3: /usr/include/python3.13 (found version "3.13.7") found components: Development Development.Module Development.Embed
+-- spdlog: 1.15.3
+CMake Warning at src/CMakeLists.txt:238 (message):
+  spdlog: SPDLOG_FMT_EXTERNAL=ON
+
+
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- STA version: 2.7.0
+-- STA git sha: 05b292c379c9f3a74d23c67adb6f937e0206b374
+-- System name: Linux
+-- Compiler: GNU 15.2.1
+-- Build type: RELEASE
+-- Build CXX_FLAGS: -O3 -DNDEBUG
+-- Install prefix: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- TCL readline library: NOT FOUND
+-- TCL readline header: NOT FOUND
+CMake Warning (dev) at src/sta/CMakeLists.txt:382 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable Eigen3_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- CUDD library: /home/lledoux/.local/lib/libcudd.a
+-- CUDD header: /home/lledoux/.local/include/cudd.h
+-- SSTA: 0
+CMake Warning (dev) at src/sta/CMakeLists.txt:400 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable SWIG_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found SWIG: /usr/bin/swig (found suitable version "4.3.1", minimum required is "3.0")
+-- STA library: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/libOpenSTA.a
+-- STA executable: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/sta
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/gpl/CMakeLists.txt:44 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- GPU is not enabled
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- Found OpenMP: TRUE (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- QT5 not found. GUI is disabled
+-- Could NOT find VTune (missing: VTune_LIBRARIES VTune_INCLUDE_DIRS) 
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/mpl/CMakeLists.txt:8 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/par/CMakeLists.txt:18 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- TCL readline disabled
+-- Tcl Extended disabled
+-- Python3 enabled
+-- Configuring done (2.2s)
+-- Generating done (0.5s)
+-- Build files have been written to: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build
+[  0%] Built target sta_swig_swig_compilation
+[  0%] Built target defzlib
+[  0%] Built target gtest
+[  0%] Built target Munkres
+[  0%] Built target lefzlib
+[  0%] Built target gtest_main
+[  0%] Generating messages.checked
+[  1%] Built target lef
+[  1%] Built target gmock
+[  2%] Built target def
+[  2%] Built target gmock_main
+[  2%] Built target ppl_messages
+[  2%] Built target utl_py
+[  2%] Built target utl_lib
+[  2%] Generating messages.checked
+[ 10%] Built target OpenSTA
+[ 10%] Generating messages.checked
+[ 10%] Built target sta_swig
+[ 11%] Built target dst_lib
+[ 11%] Built target zutil
+[ 11%] Built target sta
+[ 11%] Built target utl_messages
+[ 11%] Generating messages.checked
+[ 11%] Built target utl
+[ 11%] Built target openroad_messages
+[ 11%] Built target dst_messages
+[ 11%] Built target dst
+[ 61%] Built target libabc
+[ 61%] Built target abc
+[ 61%] Built target gia_test
+[ 68%] Built target db
+[ 68%] Built target gdsout
+[ 68%] Built target cdl
+[ 68%] Built target lefout
+[ 68%] Built target gdsin
+[ 68%] Built target 3dblox
+[ 68%] Built target defout
+[ 70%] Built target defin
+[ 70%] Built target lefin
+[ 70%] Generating messages.checked
+[ 70%] Built target odb_swig_common
+[ 70%] Built target odb_messages
+[ 70%] Built target exa_lib
+[ 70%] Built target dft_config_lib
+[ 70%] Built target gui
+[ 71%] Built target odbtcl
+[ 71%] Built target odb_py
+[ 71%] Built target dft_utils_scan_pin_lib
+[ 71%] Generating messages.checked
+[ 71%] Built target dft_clock_domain_lib
+[ 71%] Built target odbtcl-bin
+[ 73%] Built target ant_lib
+[ 73%] Built target odb_py-bin
+[ 73%] Generating messages.checked
+[ 73%] Built target exa_py
+[ 73%] Built target dft_clock_domain_hash_lib
+[ 73%] Built target tap
+[ 73%] Built target dbSta_lib
+[ 74%] Built target dft_base_scan_cell_lib
+[ 74%] Built target stt_lib
+[ 74%] Generating messages.checked
+[ 74%] Generating messages.checked
+[ 74%] Built target tst
+[ 74%] Built target fin
+[ 74%] Built target exa_messages
+[ 74%] Built target ppl
+[ 74%] Built target tap_py
+[ 76%] Built target fin_py
+[ 76%] Built target dft_architect_lib
+[ 76%] Built target ppl_py
+[ 76%] Built target exa
+[ 76%] Built target stt_messages
+[ 76%] Built target ant_messages
+[ 76%] Built target CUGR
+[ 76%] Built target pad
+[ 76%] Built target dbSta_messages
+[ 76%] Built target par_lib
+[ 77%] Built target stt
+[ 79%] Built target par
+[ 79%] Built target par_py
+[ 79%] Built target stt_py
+[ 79%] Built target dbSta
+[ 79%] Built target mpl_lib
+[ 80%] Built target rcx_lib
+[ 82%] Built target pdn
+[ 82%] Built target dft_utils_lib
+[ 82%] Built target ord
+[ 82%] Generating messages.checked
+[ 82%] Built target upf_lib
+[ 82%] Built target ram
+[ 82%] Built target pdn_py
+[ 82%] Built target dft_cells_lib
+[ 82%] Built target dft_replace_lib
+[ 82%] Built target mpl
+[ 82%] Built target rcx_py
+[ 83%] Built target upf
+[ 83%] Built target ram_py
+[ 85%] Built target ifp
+[ 85%] Built target dft_stitch_lib
+[ 85%] Generating messages.checked
+[ 85%] Built target ifp_py
+[ 85%] Built target ord_py
+[ 85%] Built target rcx_messages
+[ 85%] Built target dft_messages
+[ 86%] Built target rcx
+[ 86%] Built target dft
+[ 86%] Built target dft_py
+[ 88%] Built target dpl_lib
+[ 88%] Generating messages.checked
+[ 88%] Built target dpl_py
+[ 88%] Built target est_lib
+[ 88%] Built target dpl_messages
+[ 88%] Built target FastRoute4.1
+[ 88%] Built target dpl
+[ 88%] Built target grt_lib
+[ 88%] Built target rsz_lib
+[ 88%] Generating messages.checked
+[ 88%] Generating messages.checked
+[ 88%] Generating messages.checked
+[ 88%] Built target ant
+[ 91%] Built target drt_lib
+[ 91%] Built target est_messages
+[ 91%] Generating messages.checked
+[ 91%] Built target cut
+[ 92%] Built target cts_lib
+[ 92%] Built target grt_py
+[ 92%] Built target grt_messages
+[ 92%] Built target rsz_messages
+[ 92%] Generating messages.checked
+[ 94%] Built target psm
+[ 94%] Built target cgt
+[ 95%] Built target est
+[ 95%] Built target psm_py
+[ 95%] Built target cgt_py
+[ 95%] Built target rmp_lib
+[ 95%] Built target cts_messages
+[ 95%] Built target drt_messages
+[ 95%] Built target grt
+[ 95%] Built target rmp
+[ 95%] Built target cts
+[ 97%] Built target rsz
+[ 98%] Built target drt
+[ 98%] Built target ant_py
+[100%] Built target gpl_py
+[100%] Built target cts_py
+[100%] Built target drt_py
+[100%] Built target rmp_py
+[100%] Building CXX object src/gpl/CMakeFiles/gpl.dir/src/replace.cpp.o
+[100%] Building CXX object src/gpl/CMakeFiles/gpl.dir/src/routeBase.cpp.o
+[100%] Building CXX object src/gpl/CMakeFiles/gpl.dir/src/timingBase.cpp.o
+[100%] Building CXX object src/gpl/CMakeFiles/gpl.dir/src/graphics.cpp.o
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/src/graphics.cpp: In member function ‘void gpl::Graphics::drawInitial(gui::Painter&)’:
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/src/graphics.cpp:151:9: warning: unused variable ‘lx’ [-Wunused-variable]
+  151 |     int lx = inst->lx();
+      |         ^~
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/src/graphics.cpp:152:9: warning: unused variable ‘ly’ [-Wunused-variable]
+  152 |     int ly = inst->ly();
+      |         ^~
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/src/graphics.cpp:153:9: warning: unused variable ‘ux’ [-Wunused-variable]
+  153 |     int ux = inst->ux();
+      |         ^~
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/src/graphics.cpp:154:9: warning: unused variable ‘uy’ [-Wunused-variable]
+  154 |     int uy = inst->uy();
+      |         ^~
+[100%] Linking CXX static library gpl.a
+[100%] Built target gpl
+[100%] Building CXX object src/CMakeFiles/openroad.dir/OpenRoad.cc.o
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/OpenRoad.cc: In member function ‘void ord::OpenRoad::init(Tcl_Interp*, const char*, const char*, bool)’:
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/OpenRoad.cc:247:75: error: no matching function for call to ‘gpl::Replace::Replace(odb::dbDatabase*&, sta::dbSta*&, rsz::Resizer*&, grt::GlobalRouter*&, utl::Logger*&)’
+  247 |   replace_ = new gpl::Replace(db_, sta_, resizer_, global_router_, logger_);
+      |                                                                           ^
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/OpenRoad.cc:247:75: note: there is 1 candidate
+In file included from /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/OpenRoad.cc:45:
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/include/gpl/Replace.h:76:3: note: candidate 1: ‘gpl::Replace::Replace()’
+   76 |   Replace();
+      |   ^~~~~~~
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/gpl/include/gpl/Replace.h:76:3: note: candidate expects 0 arguments, 5 provided
+/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/OpenRoad.cc:269:8: error: ‘initReplace’ is not a member of ‘gpl’; did you mean ‘Replace’?
+  269 |   gpl::initReplace(tcl_interp);
+      |        ^~~~~~~~~~~
+      |        Replace
+make[2]: *** [src/CMakeFiles/openroad.dir/build.make:121: src/CMakeFiles/openroad.dir/OpenRoad.cc.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:2932: src/CMakeFiles/openroad.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+
+real	0m10,442s
+user	0m19,359s
+sys	0m2,241s

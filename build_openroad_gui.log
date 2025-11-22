@@ -1,0 +1,377 @@
+find: ‘/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies’: No such file or directory
+[INFO FLW-0028] Compiling with 22 threads.
+[INFO FLW-0027] Saving logs to build_openroad.log
+[INFO FLW-0028] ./build_openroad.sh --local
+[INFO FLW-0002] Updating git submodules.
+[INFO FLW-0001] Using local build method. This will create binaries at 'tools/install' unless overwritten.
+[INFO FLW-0018] Compiling OpenROAD.
+[INFO] Using additional CMake parameters from /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/etc/openroad_deps_prefixes.txt
+[INFO] Saving logs to /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/openroad_build.log
+[INFO] ./tools/OpenROAD/etc/Build.sh -dir=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build -threads=22 -cmake= -D CMAKE_INSTALL_PREFIX=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD -D CMAKE_INSTALL_RPATH=/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies/lib:/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/dependencies/lib64 -D CMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE 
+[INFO] Using 22 threads.
+-- OpenROAD version: v2.0-25296-g0064f2d9f3
+-- System name: Linux
+-- Compiler: GNU 15.2.1
+-- Build type: RELEASE
+-- Install prefix: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD
+-- C++ Standard: 17
+-- C++ Standard Required: ON
+-- C++ Extensions: OFF
+-- Performing Test C_COMPILER_SUPPORTS__-std=c++17
+-- Performing Test C_COMPILER_SUPPORTS__-std=c++17 - Failed
+-- Performing Test CXX_COMPILER_SUPPORTS__-std=c++17
+-- Performing Test CXX_COMPILER_SUPPORTS__-std=c++17 - Success
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.7") found components: Interpreter
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- Found SWIG: /usr/bin/swig (found suitable version "4.3.1", minimum required is "4.0")
+-- Using SWIG >= 4.3.1 -flatstaticmethod flag for python
+-- boost: 1.83.0
+-- GTest: 1.17.0
+-- Found Python3: /usr/include/python3.13 (found version "3.13.7") found components: Development Development.Module Development.Embed
+-- spdlog: 1.15.3
+CMake Warning at src/CMakeLists.txt:238 (message):
+  spdlog: SPDLOG_FMT_EXTERNAL=ON
+
+
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- STA version: 2.7.0
+-- STA git sha: 05b292c379c9f3a74d23c67adb6f937e0206b374
+-- System name: Linux
+-- Compiler: GNU 15.2.1
+-- Build type: RELEASE
+-- Build CXX_FLAGS: -O3 -DNDEBUG
+-- Install prefix: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/install/OpenROAD
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- TCL readline library: NOT FOUND
+-- TCL readline header: NOT FOUND
+CMake Warning (dev) at src/sta/CMakeLists.txt:382 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable Eigen3_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- CUDD library: /home/lledoux/.local/lib/libcudd.a
+-- CUDD header: /home/lledoux/.local/include/cudd.h
+-- SSTA: 0
+CMake Warning (dev) at src/sta/CMakeLists.txt:400 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable SWIG_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found SWIG: /usr/bin/swig (found suitable version "4.3.1", minimum required is "3.0")
+-- STA library: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/libOpenSTA.a
+-- STA executable: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/sta
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/gpl/CMakeLists.txt:44 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- GPU is not enabled
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+-- Found OpenMP: TRUE (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- GUI is enabled
+-- Could NOT find VTune (missing: VTune_LIBRARIES VTune_INCLUDE_DIRS) 
+-- TCL library: /usr/lib/libtcl.so
+-- TCL header: /usr/include/tcl.h
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/mpl/CMakeLists.txt:8 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /home/lledoux/.local/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable ABSL_ROOT is set to:
+
+    /home/lledoux/.local
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  /home/lledoux/.local/lib/cmake/ortools/ortoolsConfig.cmake:33 (find_dependency)
+  src/par/CMakeLists.txt:18 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- TCL readline disabled
+-- Tcl Extended disabled
+-- Python3 enabled
+-- Configuring done (2.1s)
+-- Generating done (0.6s)
+-- Build files have been written to: /home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build
+[  0%] Built target defzlib
+[  0%] Built target lefzlib
+[  0%] Built target gui_RUNTIME_HEADER
+[  0%] Built target Munkres
+[  0%] Built target sta_swig_swig_compilation
+[  0%] Built target gtest
+[  0%] Built target utl_py
+[  0%] Generating messages.checked
+[  1%] Built target lef
+[  1%] Built target gtest_main
+[  1%] Built target gmock
+[  1%] Built target gmock_main
+[  2%] Built target def
+[  2%] Built target utl_lib
+[  2%] Generating messages.checked
+[  2%] Built target ppl_messages
+[  2%] Built target TestCFileUtils
+[  4%] Built target zutil
+[  4%] Built target utl_messages
+[  4%] Built target dst_lib
+[  4%] Generating messages.checked
+[  4%] Built target utl
+[ 11%] Built target OpenSTA
+[ 11%] Built target dst_messages
+[ 11%] Generating messages.checked
+[ 11%] Built target sta_swig
+[ 11%] Built target sta
+[ 11%] Built target dst
+[ 11%] Built target openroad_messages
+[ 13%] Built target TestBalancer
+[ 13%] Built target TestDistributed
+[ 13%] Built target TestWorker
+[ 58%] Built target libabc
+[ 58%] Built target gia_test
+[ 58%] Built target abc
+[ 64%] Built target db
+[ 64%] Built target cdl
+[ 64%] Built target lefout
+[ 64%] Built target gdsin
+[ 64%] Built target gdsout
+[ 64%] Built target 3dblox
+[ 64%] Built target defout
+[ 64%] Built target defin
+[ 66%] Built target lefin
+[ 66%] Generating messages.checked
+[ 66%] Built target odb_swig_common
+[ 66%] Built target odb_messages
+[ 66%] Built target gui_autogen_timestamp_deps
+[ 66%] Built target dft_config_lib
+[ 66%] Built target odb_py
+[ 66%] Built target odbtcl
+[ 66%] Built target dft_utils_scan_pin_lib
+[ 66%] Built target exa_lib
+[ 66%] Built target dft_clock_domain_lib
+[ 66%] Built target ant_lib
+[ 66%] Built target odb_py-bin
+[ 66%] Built target stt_lib
+[ 66%] Generating messages.checked
+[ 66%] Built target odbtcl-bin
+[ 66%] Built target dft_clock_domain_hash_lib
+[ 66%] Generating messages.checked
+[ 66%] Generating messages.checked
+[ 67%] Built target dbSta_lib
+[ 67%] Built target gui_autogen
+[ 67%] Built target dft_base_scan_cell_lib
+[ 67%] Generating messages.checked
+[ 67%] Built target tst
+[ 67%] Built target exa_messages
+[ 67%] Built target tap
+[ 69%] Built target odb_test_helper
+[ 69%] Built target CUGR
+[ 69%] Built target dft_architect_lib
+[ 69%] Built target TestHconn
+[ 69%] Built target ant_messages
+[ 69%] Built target stt_messages
+[ 69%] Built target tap_py
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestGeom.dir/TestGeom.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestGroup.dir/TestGroup.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestCallBacks.dir/TestCallBacks.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestModule.dir/TestModule.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestLef58Properties.dir/TestLef58Properties.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestGCellGrid.dir/TestGCellGrid.cpp.o
+[ 69%] Built target dbSta_messages
+[ 69%] Built target par_lib
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestAccessPoint.dir/TestAccessPoint.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestGuide.dir/TestGuide.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestGDSIn.dir/TestGDSIn.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestJournal.dir/TestJournal.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestMaster.dir/TestMaster.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestNetTrack.dir/TestNetTrack.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/TestChips.dir/TestChips.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/OdbGTests.dir/TestAbstractLef.cc.o
+[ 69%] Building CXX object src/odb/test/cpp/CMakeFiles/Test3DBloxParser.dir/Test3DBloxParser.cpp.o
+[ 69%] Building CXX object src/odb/test/cpp/scan/CMakeFiles/TestScanChain.dir/TestScanChain.cpp.o
+[ 69%] Built target TestScanArchitect
+[ 70%] Built target TestScanArchitectHeuristic
+[ 72%] Built target rcx_lib
+[ 72%] Built target dbSta
+[ 72%] Built target par_py
+[ 72%] Building CXX object src/odb/test/cpp/CMakeFiles/OdbGTests.dir/TestDbNet.cpp.o
+[ 72%] Building CXX object src/odb/test/cpp/CMakeFiles/OdbGTests.dir/TestDbWire.cc.o
+[ 72%] Built target mpl_lib
+[ 72%] Built target par
+[ 72%] Built target rcxUnitTest
+[ 72%] Building CXX object src/mpl/test/cpp/CMakeFiles/TestSnapper.dir/TestSnapper.cpp.o
+[ 75%] Built target gui
+[ 75%] Built target ord
+[ 75%] Built target dpl_lib
+[ 75%] Built target upf_lib
+[ 75%] Building CXX object src/odb/test/cpp/CMakeFiles/OdbGTests.dir/TestPolygonalFloorplan.cc.o
+[ 76%] Built target pad
+[ 76%] Built target est_lib
+[ 77%] Built target stt
+[ 77%] Generating messages.checked
+[ 77%] Built target dpl_messages
+[ 80%] Built target drt_lib
+[ 80%] Built target exa
+[ 82%] Built target dpl_py
+[ 82%] Built target exa_py
+[ 83%] Built target fin
+[ 83%] Built target ram
+[ 83%] Generating messages.checked
+[ 83%] Built target ppl
+[ 83%] Built target rcx_py
+[ 83%] Generating messages.checked
+[ 83%] Built target rcx_messages
+[ 85%] Built target upf
+[ 85%] Built target drt_messages
+[ 85%] Built target dft_utils_lib
+[ 85%] Built target mpl
+[ 86%] Built target pdn
+[ 86%] Built target dpl_test
+[ 86%] Built target ram_py
+[ 86%] Built target ifp
+[ 86%] Built target trTest
+[ 86%] Built target stt_py
+[ 86%] Built target FastRoute4.1
+[ 86%] Built target fin_py
+[ 88%] Built target dpl
+[ 89%] Built target ppl_py
+[ 91%] Built target rcx
+[ 91%] Built target pdn_py
+[ 91%] Built target dft_cells_lib
+[ 91%] Built target dft_replace_lib
+[ 91%] Built target drt
+[ 91%] Built target dft_stitch_lib
+[ 91%] Built target ord_py
+[ 91%] Built target ifp_py
+[ 91%] Built target drt_py
+[ 91%] Generating messages.checked
+[ 91%] Built target grt_lib
+[ 91%] Built target dft_messages
+[ 92%] Built target dft
+[ 92%] Built target dft_py
+[ 92%] Built target rsz_lib
+[ 92%] Generating messages.checked
+[ 92%] Generating messages.checked
+[ 92%] Built target est_messages
+[ 92%] Generating messages.checked
+[ 92%] Built target rsz_messages
+[ 92%] Built target grt_messages
+[ 94%] Built target cut
+[ 94%] Built target grt_py
+[ 94%] Built target cts_lib
+[ 94%] Built target ant
+[ 94%] Linking CXX executable TestBufRem1
+[ 94%] Built target psm
+[ 94%] Linking CXX executable cts_unittest
+/usr/bin/ld: CMakeFiles/TestBufRem1.dir/TestBufferRemoval.cc.o: in function `_GLOBAL__sub_I__ZN3rsz29BufRemTest_SlackImproves_Test10test_info_E':
+TestBufferRemoval.cc:(.text.startup+0x130): undefined reference to `testing::internal::MakeAndRegisterTestInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char const*, char const*, char const*, testing::internal::CodeLocation, void const*, void (*)(), void (*)(), testing::internal::TestFactoryBase*)'
+/usr/bin/ld: CMakeFiles/cts_unittest.dir/cts_unittest.cc.o: in function `__static_initialization_and_destruction_0()':
+cts_unittest.cc:(.text.startup+0x383): undefined reference to `testing::internal::MakeAndRegisterTestInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char const*, char const*, char const*, testing::internal::CodeLocation, void const*, void (*)(), void (*)(), testing::internal::TestFactoryBase*)'
+/usr/bin/ld: cts_unittest.cc:(.text.startup+0x4c6): undefined reference to `testing::internal::MakeAndRegisterTestInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char const*, char const*, char const*, testing::internal::CodeLocation, void const*, void (*)(), void (*)(), testing::internal::TestFactoryBase*)'
+/usr/bin/ld: cts_unittest.cc:(.text.startup+0x605): undefined reference to `testing::internal::MakeAndRegisterTestInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char const*, char const*, char const*, testing::internal::CodeLocation, void const*, void (*)(), void (*)(), testing::internal::TestFactoryBase*)'
+collect2: error: ld returned 1 exit status
+make[2]: *** [src/rsz/test/cpp/CMakeFiles/TestBufRem1.dir/build.make:152: src/rsz/test/cpp/TestBufRem1] Error 1
+make[1]: *** [CMakeFiles/Makefile2:5915: src/rsz/test/cpp/CMakeFiles/TestBufRem1.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+collect2: error: ld returned 1 exit status
+make[2]: *** [src/cts/test/CMakeFiles/cts_unittest.dir/build.make:148: src/cts/test/cts_unittest] Error 1
+make[1]: *** [CMakeFiles/Makefile2:7659: src/cts/test/CMakeFiles/cts_unittest.dir/all] Error 2
+[ 94%] Linking CXX executable TestMaster
+[ 94%] Linking CXX executable TestGCellGrid
+[ 94%] Linking CXX executable TestGuide
+[ 94%] Linking CXX executable TestNetTrack
+[ 94%] Linking CXX executable TestScanChain
+[ 94%] Built target TestGCellGrid
+[ 94%] Built target TestMaster
+[ 94%] Linking CXX executable TestAccessPoint
+[ 94%] Built target TestGuide
+[ 94%] Linking CXX executable TestSnapper
+[ 94%] Built target TestNetTrack
+[ 94%] Built target TestScanChain
+[ 94%] Linking CXX executable TestGeom
+[ 94%] Built target TestAccessPoint
+[ 94%] Linking CXX executable TestGroup
+[ 94%] Linking CXX executable OdbGTests
+ERROR: Inconsistency between flag object and registration for flag 'stderrthreshold', likely due to duplicate flags or an ODR violation. Relevant files: tmp/DependencyInstaller-6PcuXj/or-tools/build/_deps/absl-src/absl/log/flags.cc and /usr/src/debug/abseil-cpp/abseil-cpp-20250814.0/absl/log/flags.cc
+CMake Error at /home/lledoux/.local/share/cmake-3.31/Modules/GoogleTestAddTests.cmake:132 (message):
+  Error running test executable.
+
+    Path: '/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/build/src/mpl/test/cpp/TestSnapper'
+    Working directory: '/home/lledoux/Documents/work/repositories/OpenROAD-flow-scripts/tools/OpenROAD/src/mpl/test/cpp'
+    Result: 1
+    Output:
+      
+
+Call Stack (most recent call first):
+  /home/lledoux/.local/share/cmake-3.31/Modules/GoogleTestAddTests.cmake:275 (gtest_discover_tests_impl)
+
+
+make[2]: *** [src/mpl/test/cpp/CMakeFiles/TestSnapper.dir/build.make:327: src/mpl/test/cpp/TestSnapper] Error 1
+make[2]: *** Deleting file 'src/mpl/test/cpp/TestSnapper'
+make[1]: *** [CMakeFiles/Makefile2:10506: src/mpl/test/cpp/CMakeFiles/TestSnapper.dir/all] Error 2
+[ 94%] Linking CXX executable Test3DBloxParser
+[ 94%] Built target TestGeom
+[ 94%] Built target TestGroup
+[ 94%] Built target OdbGTests
+[ 94%] Linking CXX executable TestJournal
+[ 94%] Linking CXX executable TestModule
+[ 94%] Built target Test3DBloxParser
+[ 94%] Linking CXX executable TestGDSIn
+[ 94%] Built target TestJournal
+[ 94%] Built target TestModule
+[ 94%] Built target TestGDSIn
+[ 94%] Linking CXX executable TestChips
+[ 94%] Linking CXX executable TestCallBacks
+[ 94%] Built target TestChips
+[ 94%] Built target TestCallBacks
+[ 94%] Linking CXX executable TestLef58Properties
+[ 94%] Built target TestLef58Properties
+make: *** [Makefile:146: all] Error 2
+
+real	0m9,221s
+user	1m47,739s
+sys	0m8,623s

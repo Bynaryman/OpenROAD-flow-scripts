@@ -364,6 +364,75 @@ MACRO_BLOCKAGE_HALO:
     calculation.
   stages:
     - floorplan
+ART_BLOCKAGE_IMAGE:
+  description: >
+    Optional PNG/JPG bitmap that is sampled to generate placement/routing
+    blockages before global placement (3_0_place_art step). When unset the step
+    is a no-op.
+  stages:
+    - place
+  default: ""
+ART_BLOCKAGE_GRID:
+  description: >
+    Number of grid columns used to sample ART_BLOCKAGE_IMAGE. Rows are derived
+    from the image aspect ratio.
+  stages:
+    - place
+  default: 40
+  type: int
+ART_BLOCKAGE_THRESHOLD:
+  description: >
+    Luminance threshold [0..255] for deciding which pixels become blockages.
+    Pixels brighter than the threshold are selected unless inverted.
+  stages:
+    - place
+  default: 128
+  type: int
+ART_BLOCKAGE_INVERT:
+  description: >
+    Invert the pixel selection (treat dark pixels as blockages).
+  stages:
+    - place
+  default: 0
+  type: bool
+ART_BLOCKAGE_AREA_PCT:
+  description: >
+    Percentage of the core bounding box covered by the sampled art footprint.
+    A value of 100 fills the core, smaller values inset the blockage grid.
+  stages:
+    - place
+  default: 20.0
+  type: float
+ART_BLOCKAGE_MODE:
+  description: >
+    Blockage type generated from the bitmap. "soft" and "hard" create placement
+    blockages, "route" emits routing obstructions (requires layers).
+  stages:
+    - place
+  default: soft
+  type: string
+ART_BLOCKAGE_ROUTE_LAYERS:
+  description: >
+    Comma or whitespace separated routing layer names used when creating route
+    obstructions. Required when ART_BLOCKAGE_MODE=route.
+  stages:
+    - place
+  default: ""
+ART_BLOCKAGE_FLIP_Y:
+  description: >
+    Flip the bitmap vertically before sampling so the image origin maps to the
+    OpenROAD coordinate system.
+  stages:
+    - place
+  default: 1
+  type: bool
+ART_BLOCKAGE_PREVIEW:
+  description: >
+    Optional override for the preview PNG written by the art blockage step.
+    Defaults to results/.../art_blockages_preview.png.
+  stages:
+    - place
+  default: ""
 PDN_TCL:
   description: >
     File path which has a set of power grid policies used by pdn to be applied

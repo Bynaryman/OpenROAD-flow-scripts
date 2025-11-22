@@ -1,0 +1,3 @@
+[INFO] Detected Arch-based distribution: Manjaro Linux
+[INFO] Building common dependencies from source for Arch Linux
+wget: WGETRC points to /home/lledoux/.config/wget/wgetrc, which couldn't be accessed because of error: No such file or directory.

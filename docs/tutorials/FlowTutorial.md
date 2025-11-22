@@ -336,6 +336,19 @@ cp results/sky130hd/ibex/base/6_1_merged.gds
 results/sky130hd/ibex/base/6_final.gds
 ```
 
+If you need a GDS snapshot earlier in the flow (for example, right after
+detail placement), use the helper target `do-gds-stage`. Set the stage prefix
+you want to export via `STAGE_GDS` (defaults to `3_5_place_dp`) and run:
+
+```shell
+make DESIGN_CONFIG=designs/sky130hd/ibex/config.mk \
+     STAGE_GDS=3_5_place_dp \
+     do-gds-stage
+```
+
+This writes `results/.../3_5_place_dp.gds` by dumping the stage’s ODB to DEF
+and running the same `def2stream.py` pipeline that produces the final mask.
+
 ## Viewing Results And Logs
 
 OpenROAD-flow-scripts prepends a prefix to each flow stage, as shown below, to
