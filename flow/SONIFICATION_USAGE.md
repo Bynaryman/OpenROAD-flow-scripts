@@ -42,6 +42,10 @@ export GPL_SONIFICATION_BASE_MIDI=24         # Base pitch for Y mapping (MIDI no
 export GPL_SONIFICATION_MODE=layered         # layered|fm|percussive synth modes
 export GPL_SONIFICATION_FILLER_WEIGHT=1.0    # Contribution of filler bins to density layer (0 = ignore)
 export GPL_SONIFICATION_INST_WEIGHT=1.0      # Contribution of standard cells to density layer (0 = ignore)
+export GPL_SONIFICATION_MIDI_INST_FILE="/tmp/movie/placement_inst.mid"
+export GPL_SONIFICATION_MIDI_FILLER_FILE="/tmp/movie/placement_filler.mid"
+export GPL_SONIFICATION_MIDI_FORCE_FILE="/tmp/movie/placement_force.mid"
+export GPL_SONIFICATION_MIDI_CHANNEL_FILLER=2
 ```
 
 ### Sweep multiple settings
