@@ -41,6 +41,7 @@ export GPL_SONIFICATION_BASE_MIDI=24         # Base pitch for Y mapping (MIDI no
 # or: export GPL_SONIFICATION_BASE_FREQ=65.4  # Base pitch in Hz (overrides MIDI if set)
 export GPL_SONIFICATION_MODE=layered         # layered|fm|percussive synth modes
 export GPL_SONIFICATION_FILLER_WEIGHT=1.0    # Contribution of filler bins to density layer (0 = ignore)
+export GPL_SONIFICATION_INST_WEIGHT=1.0      # Contribution of standard cells to density layer (0 = ignore)
 ```
 
 ### Sweep multiple settings
