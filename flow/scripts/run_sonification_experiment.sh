@@ -39,11 +39,11 @@ echo "[sonification] Starting placement + sonification..."
 make -C "${FLOW_DIR}" DESIGN_CONFIG="${DESIGN_CONFIG}" OR_ARGS="${OR_ARGS}" place
 
 echo "[sonification] Merging audio frames -> ${MOVIE_DIR}/placement_audio.wav"
-if ls "${MOVIE_DIR}"/audio*.wav >/dev/null 2>&1; then
+if ls "${MOVIE_DIR}"/audio[0-9][0-9][0-9][0-9].wav >/dev/null 2>&1; then
   if command -v ffmpeg >/dev/null 2>&1; then
     list_file="$(mktemp)"
     # Build concat list in order
-    for f in $(ls "${MOVIE_DIR}"/audio*.wav | LC_ALL=C sort); do
+    for f in $(ls "${MOVIE_DIR}"/audio[0-9][0-9][0-9][0-9].wav | LC_ALL=C sort); do
       printf "file '%s'\n" "$f" >> "${list_file}"
     done
     ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
