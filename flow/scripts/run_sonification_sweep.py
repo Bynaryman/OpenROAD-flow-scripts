@@ -58,6 +58,9 @@ def main():
   parser.add_argument("--spectral-mixes",
                       default="0,0.35",
                       help="Comma-separated spectral mix values.")
+  parser.add_argument("--modes",
+                      default="layered",
+                      help="Comma-separated synth modes (layered,fm,percussive).")
   parser.add_argument("--base-dir",
                       default="/tmp/sonification_sweep",
                       help="Base directory for outputs.")
@@ -92,17 +95,18 @@ def main():
   y_octaves = parse_csv_list(args.y_octaves)
   spectral_mixes = parse_csv_list(args.spectral_mixes)
   base_midis = parse_csv_list(args.base_midi)
+  modes = parse_csv_list(args.modes)
 
   base_dir = Path(args.base_dir)
   base_dir.mkdir(parents=True, exist_ok=True)
 
-  combos = list(itertools.product(designs, waveforms, y_octaves, spectral_mixes, base_midis))
+  combos = list(itertools.product(designs, waveforms, y_octaves, spectral_mixes, base_midis, modes))
   print(f"[sweep] Running {len(combos)} combinations")
   print(f"[sweep] Output base: {base_dir}")
 
   run_count = 0
   skipped = 0
-  for design_cfg, waveform, y_oct, spectral_mix, base_midi in combos:
+  for design_cfg, waveform, y_oct, spectral_mix, base_midi, mode in combos:
     if not Path(design_cfg).is_file():
       print(f"[sweep] SKIP: design config not found: {design_cfg}")
       skipped += 1
@@ -116,7 +120,7 @@ def main():
       spectral_flag = "1"
 
     design_tag = sanitize_tag(design_cfg)
-    param_tag = sanitize_tag(f"wf-{waveform}_yo-{y_oct}_smix-{spectral_mix}")
+    param_tag = sanitize_tag(f"mode-{mode}_wf-{waveform}_yo-{y_oct}_smix-{spectral_mix}")
     out_dir = base_dir / design_tag / param_tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -133,6 +137,7 @@ def main():
         "GPL_SONIFICATION_SPECTRAL_MIX": spectral_mix,
         "GPL_SONIFICATION_MIDI_FILE": str(out_dir / "placement.mid"),
         "GPL_SONIFICATION_BASE_MIDI": base_midi,
+        "GPL_SONIFICATION_MODE": mode,
     })
     if args.base_freq:
       env["GPL_SONIFICATION_BASE_FREQ"] = args.base_freq
