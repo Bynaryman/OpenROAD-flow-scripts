@@ -136,6 +136,9 @@ def main():
         "GPL_SONIFICATION_SPECTRAL": spectral_flag,
         "GPL_SONIFICATION_SPECTRAL_MIX": spectral_mix,
         "GPL_SONIFICATION_MIDI_FILE": str(out_dir / "placement.mid"),
+        "GPL_SONIFICATION_MIDI_INST_FILE": str(out_dir / "placement_inst.mid"),
+        "GPL_SONIFICATION_MIDI_FILLER_FILE": str(out_dir / "placement_filler.mid"),
+        "GPL_SONIFICATION_MIDI_FORCE_FILE": str(out_dir / "placement_force.mid"),
         "GPL_SONIFICATION_BASE_MIDI": base_midi,
         "GPL_SONIFICATION_MODE": mode,
     })
