@@ -86,6 +86,51 @@ if ls "${MOVIE_DIR}"/audio_force*.wav >/dev/null 2>&1; then
   fi
 fi
 
+echo "[sonification] Merging layered stems (if present) -> ${MOVIE_DIR}/placement_audio_layered.wav"
+if ls "${MOVIE_DIR}"/audio_layered*.wav >/dev/null 2>&1; then
+  if command -v ffmpeg >/dev/null 2>&1; then
+    list_file="$(mktemp)"
+    for f in $(ls "${MOVIE_DIR}"/audio_layered*.wav | LC_ALL=C sort); do
+      printf "file '%s'\n" "$f" >> "${list_file}"
+    done
+    ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
+      -c copy "${MOVIE_DIR}/placement_audio_layered.wav"
+    rm -f "${list_file}"
+  else
+    echo "  ffmpeg not found. Install ffmpeg or merge layered stems manually."
+  fi
+fi
+
+echo "[sonification] Merging FM stems (if present) -> ${MOVIE_DIR}/placement_audio_fm.wav"
+if ls "${MOVIE_DIR}"/audio_fm*.wav >/dev/null 2>&1; then
+  if command -v ffmpeg >/dev/null 2>&1; then
+    list_file="$(mktemp)"
+    for f in $(ls "${MOVIE_DIR}"/audio_fm*.wav | LC_ALL=C sort); do
+      printf "file '%s'\n" "$f" >> "${list_file}"
+    done
+    ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
+      -c copy "${MOVIE_DIR}/placement_audio_fm.wav"
+    rm -f "${list_file}"
+  else
+    echo "  ffmpeg not found. Install ffmpeg or merge FM stems manually."
+  fi
+fi
+
+echo "[sonification] Merging percussive stems (if present) -> ${MOVIE_DIR}/placement_audio_perc.wav"
+if ls "${MOVIE_DIR}"/audio_perc*.wav >/dev/null 2>&1; then
+  if command -v ffmpeg >/dev/null 2>&1; then
+    list_file="$(mktemp)"
+    for f in $(ls "${MOVIE_DIR}"/audio_perc*.wav | LC_ALL=C sort); do
+      printf "file '%s'\n" "$f" >> "${list_file}"
+    done
+    ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
+      -c copy "${MOVIE_DIR}/placement_audio_perc.wav"
+    rm -f "${list_file}"
+  else
+    echo "  ffmpeg not found. Install ffmpeg or merge percussive stems manually."
+  fi
+fi
+
 echo "[sonification] Merging frames -> ${MOVIE_DIR}/placement_video.mp4"
 if ls "${MOVIE_DIR}"/frame*.png >/dev/null 2>&1; then
   if command -v ffmpeg >/dev/null 2>&1; then
