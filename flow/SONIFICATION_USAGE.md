@@ -39,6 +39,7 @@ export GPL_SONIFICATION_MIDI_CHANNEL_DENSITY=0
 export GPL_SONIFICATION_MIDI_CHANNEL_FORCE=1
 export GPL_SONIFICATION_BASE_MIDI=24         # Base pitch for Y mapping (MIDI note, default C1)
 # or: export GPL_SONIFICATION_BASE_FREQ=65.4  # Base pitch in Hz (overrides MIDI if set)
+export GPL_SONIFICATION_MODE=layered         # layered|fm|percussive synth modes
 ```
 
 ### Sweep multiple settings
