@@ -1,0 +1,26 @@
+{
+  "designs": ["designs/asap7/ibex/config.mk"],
+  "engine_maps": [
+    {
+      "cells": "percussive",
+      "filler": "drone",
+      "field": "drone",
+      "bins": "layered"
+    }
+  ],
+  "waveforms": ["directional"],
+  "y_octaves": [1.0],
+  "spectral_mixes": [0.0],
+  "base_dir": "/tmp/sonif_validate",
+  "fps": 60,
+  "or_args": "-gui",
+  "clean_first": true,
+  "base_midi": [24],
+  "cells": 1,
+  "max_cell_voices": [200],
+  "cell_edge_biases": [1.0],
+  "filler_weights": [1.0],
+  "inst_weights": [1.0],
+  "wav_split": true,
+  "concat": false
+}

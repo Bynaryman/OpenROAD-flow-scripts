@@ -7,6 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FLOW_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_DIR="$(cd "${FLOW_DIR}/.." && pwd)"
 
 MOVIE_DIR=${MOVIE_DIR:-/tmp/movie}
 DESIGN_CONFIG=${DESIGN_CONFIG:-designs/nangate45/gcd/config.mk}
@@ -37,6 +38,12 @@ export GPL_SONIFICATION_MIDI_FORCE_FILE=${GPL_SONIFICATION_MIDI_FORCE_FILE:-${MO
 export GPL_SONIFICATION_BASE_MIDI=${GPL_SONIFICATION_BASE_MIDI:-24} # C1 default
 # GPL_SONIFICATION_BASE_FREQ can be set externally to override base MIDI note
 export GPL_SONIFICATION_WAV_SPLIT=${GPL_SONIFICATION_WAV_SPLIT:-0}  # 1 writes density/force stems per frame
+if [ -z "${GPL_SONIFICATION_MAPPING_JSON:-}" ]; then
+  DEFAULT_MAPPING="${REPO_DIR}/tools/OpenROAD/src/gpl/default_sonification_mapping.json"
+  if [ -f "${DEFAULT_MAPPING}" ]; then
+    export GPL_SONIFICATION_MAPPING_JSON="${DEFAULT_MAPPING}"
+  fi
+fi
 
 echo "[sonification] Starting placement + sonification..."
 make -C "${FLOW_DIR}" DESIGN_CONFIG="${DESIGN_CONFIG}" OR_ARGS="${OR_ARGS}" place
@@ -89,48 +96,34 @@ if ls "${MOVIE_DIR}"/audio_force*.wav >/dev/null 2>&1; then
   fi
 fi
 
-echo "[sonification] Merging layered stems (if present) -> ${MOVIE_DIR}/placement_audio_layered.wav"
-if ls "${MOVIE_DIR}"/audio_layered*.wav >/dev/null 2>&1; then
+# Trio stems: cells vs fillers vs force (field)
+echo "[sonification] Merging cell stems (if present) -> ${MOVIE_DIR}/placement_audio_inst.wav"
+if ls "${MOVIE_DIR}"/audio_inst*.wav >/dev/null 2>&1; then
   if command -v ffmpeg >/dev/null 2>&1; then
     list_file="$(mktemp)"
-    for f in $(ls "${MOVIE_DIR}"/audio_layered*.wav | LC_ALL=C sort); do
+    for f in $(ls "${MOVIE_DIR}"/audio_inst*.wav | LC_ALL=C sort); do
       printf "file '%s'\n" "$f" >> "${list_file}"
     done
     ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
-      -c copy "${MOVIE_DIR}/placement_audio_layered.wav"
+      -c copy "${MOVIE_DIR}/placement_audio_inst.wav"
     rm -f "${list_file}"
   else
-    echo "  ffmpeg not found. Install ffmpeg or merge layered stems manually."
+    echo "  ffmpeg not found. Install ffmpeg or merge cell stems manually."
   fi
 fi
 
-echo "[sonification] Merging FM stems (if present) -> ${MOVIE_DIR}/placement_audio_fm.wav"
-if ls "${MOVIE_DIR}"/audio_fm*.wav >/dev/null 2>&1; then
+echo "[sonification] Merging filler stems (if present) -> ${MOVIE_DIR}/placement_audio_filler.wav"
+if ls "${MOVIE_DIR}"/audio_filler*.wav >/dev/null 2>&1; then
   if command -v ffmpeg >/dev/null 2>&1; then
     list_file="$(mktemp)"
-    for f in $(ls "${MOVIE_DIR}"/audio_fm*.wav | LC_ALL=C sort); do
+    for f in $(ls "${MOVIE_DIR}"/audio_filler*.wav | LC_ALL=C sort); do
       printf "file '%s'\n" "$f" >> "${list_file}"
     done
     ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
-      -c copy "${MOVIE_DIR}/placement_audio_fm.wav"
+      -c copy "${MOVIE_DIR}/placement_audio_filler.wav"
     rm -f "${list_file}"
   else
-    echo "  ffmpeg not found. Install ffmpeg or merge FM stems manually."
-  fi
-fi
-
-echo "[sonification] Merging percussive stems (if present) -> ${MOVIE_DIR}/placement_audio_perc.wav"
-if ls "${MOVIE_DIR}"/audio_perc*.wav >/dev/null 2>&1; then
-  if command -v ffmpeg >/dev/null 2>&1; then
-    list_file="$(mktemp)"
-    for f in $(ls "${MOVIE_DIR}"/audio_perc*.wav | LC_ALL=C sort); do
-      printf "file '%s'\n" "$f" >> "${list_file}"
-    done
-    ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "${list_file}" \
-      -c copy "${MOVIE_DIR}/placement_audio_perc.wav"
-    rm -f "${list_file}"
-  else
-    echo "  ffmpeg not found. Install ffmpeg or merge percussive stems manually."
+    echo "  ffmpeg not found. Install ffmpeg or merge filler stems manually."
   fi
 fi
 

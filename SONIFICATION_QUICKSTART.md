@@ -49,6 +49,15 @@ export GPL_AUDIO_SAMPLE_RATE=48000  # 48 kHz
 export GPL_AUDIO_DURATION=0.2       # 200ms per iteration
 ```
 
+## Engine Mapping
+
+Sonification now assigns synth engines per physical source (cells, filler, field, bins). Use a JSON mapping to pick engines:
+
+- Allowed engines: `drone`, `fm`, `percussive`, `directional`, `layered`
+- Default mapping file: `tools/OpenROAD/src/gpl/default_sonification_mapping.json`
+- Override inline: `export GPL_SONIFICATION_MAPPING='{"cells":"percussive","filler":"drone","field":"directional","bins":"layered"}'`
+- Override via file: `export GPL_SONIFICATION_MAPPING_JSON=/path/to/custom_mapping.json`
+
 ### Create synchronized video
 
 ```bash

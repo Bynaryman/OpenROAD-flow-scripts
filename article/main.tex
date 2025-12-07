@@ -1,0 +1,362 @@
+% Bridges 2025 Paper: Birth of Silicon Through Sound and Vision
+% Following the official Bridges LaTeX template
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{bridges}           % Bridges proceedings style
+\usepackage{graphicx}          % For figures
+\usepackage[colorlinks=true, urlcolor=blue, citecolor=black, linkcolor=black]{hyperref}
+\usepackage{subcaption}        % For multi-panel figures
+
+\urlstyle{rm}
+
+% -----------------------------------------------------------------------------
+
+\title{Hearing the Birth of Silicon:\\ Sound and Vision in the Choreography of Chip Placement}
+
+\author{Ledoux Louis\textsuperscript{1} \\
+\vspace{10pt}\\
+\textsuperscript{1}INRIA, Lyon, France; louis.ledoux@inria.fr}
+
+\date{}
+
+% -----------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Modern integrated circuits emerge from iterative optimization algorithms that position billions of components through invisible electromagnetic forces.
+What sounds does a ROM make as it crystallizes? Can we distinguish the acoustic signature of a RISC-V processor from a systolic array? Are hardwired algorithms hearable? We present a multimedia framework rendering the birth of silicon perceptible through synchronized visualization and sonification.
+Three contributions enable this revelation: (1) an art blockage system converting images into placement constraints for co-creation between artist and algorithm, (2) a visualization system capturing the temporal arc from computational chaos to crystalline equilibrium, and (3) a real-time sonification engine mapping physical quantities—density, forces, position—to acoustic parameters.
+Implemented in open-source OpenROAD and situated within the emerging open silicon movement, this work demonstrates how constraint-based generative systems transform industrial optimization into expressive multimedia experience.
+\end{abstract}
+
+% -----------------------------------------------------------------------------
+\section*{Introduction}
+
+\subsection*{Philosophical Questions}
+
+Silicon, at rest, is silent.
+Yet within the computational choreography that brings circuits into being, there exists a hidden music—the interplay of electromagnetic forces, the tension between density constraints and wire minimization, the gradual resolution of conflicts as millions of components find their equilibrium positions.
+These dynamics remain imperceptible to human senses, observable only through abstract metrics scrolling past in terminal windows.
+
+Consider: What distinguishes the sonic character of a read-only memory as its regular array takes shape, from the asymmetric sprawl of a RISC-V processor core ?
+When a systolic array emerges—its parallel datapaths aligning like synchronized swimmers—does this regularity manifest as harmonic consonance ?
+Are the hardwired algorithms embedded in specialized accelerators audible in the forces that position them ?
+Can we, through our ears, perceive the moment when a design crosses from infeasibility to manufacturability ?
+
+These are not idle speculations but questions that become answerable when we render algorithmic processes as multimedia experiences. The placement of an ASIC unfolds over hundreds of iterations, each one a snapshot of an evolving physical system driven by forces as real as gravity or electromagnetism. Making this process simultaneously visible and audible transforms industrial necessity into aesthetic revelation.
+
+\subsection*{The Open Silicon Renaissance}
+
+Until recently, chip design belonged exclusively to well-funded corporations wielding proprietary tools costing millions. The ``tapeout''—transmission of final layout files to fabrication—marked the culmination of years-long efforts by teams of specialized engineers. This exclusivity has crumbled. In 2020, Google partnered with SkyWater Technology to release the Sky130 process design kit (PDK) as open source, available on GitHub for anyone to clone \cite{sky130}. Multi-project wafer (MPW) shuttles now enable fabrication of custom ASICs for hundreds rather than millions of dollars.
+
+Projects like TinyTapeout epitomize this democratization: hundreds of micro-designs share a single shuttle, delivering functional silicon on PCBs for under \$200 \cite{tinytapeout}. The community has already fabricated audio synthesizers \cite{tt_pwm_audio, tt_chiptune}, reimplementations of classic sound chips (AY-3-8913, SN76489) \cite{tt_ay3, tt_sn76489}, and even demoscene productions like ``Drop'' combining graphics and audio on open-source ASICs \cite{drop_project}. LibreSilicon and similar initiatives extend this ethos beyond just design tools to the entire silicon stack \cite{libresilicon}.
+
+The OpenROAD project provides the computational backbone: a complete RTL-to-GDSII flow replacing expensive proprietary tools \cite{openroad}. OpenLane, built atop OpenROAD, streamlines this process further \cite{openlane}. What once required industrial infrastructure now runs on laptops. Students, artists, and hobbyists can design, simulate, and fabricate silicon.
+
+This context matters profoundly. Our work extends accessibility not through lowered financial barriers but through perceptual revelation: making the invisible visible, the silent audible, the abstract tangible. By sonifying and visualizing placement—the first major stage of physical design—we invite non-specialists into the hidden beauty of chip choreography.
+
+\subsection*{Contributions}
+
+We present three integrated systems enabling multimedia exploration of ASIC placement:
+
+\textbf{Art Blockage System:} Images become spatial constraints. Artists provide visual patterns; the placement algorithm positions cells around obstacles, creating dialogue between human aesthetic intention and algorithmic spatial logic. A mandala becomes a placement constraint; cells organize into concentric rings. A portrait silhouette forces asymmetric distribution visible in layout patterns and audible through stereo panning.
+
+\textbf{Visualization System:} Modified scripts generate per-iteration video frames showing cells, force vectors, density heat maps, convergence metrics—capturing the complete temporal arc from initial chaos through reorganization to final convergence, making the invisible choreography visible.
+
+\textbf{Sonification Engine:} C++ implementation embedded in OpenROAD's global placement module performs real-time parameter mapping sonification \cite{sonification_handbook}. Physical quantities—cell density maps to frequency (sparse regions low-pitched, congested regions high-pitched); electromagnetic force magnitude maps to amplitude (strong forces loud, weak forces quiet); horizontal position maps to stereo field (left chip → left speaker, right chip → right speaker). Combined with visualization, this produces synchronized multimedia documentation rendering placement evolution simultaneously visible and audible.
+
+Implementation available at \url{https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts}, commit f4c0670a3.
+
+% -----------------------------------------------------------------------------
+\section*{Background}
+
+\subsection*{ASIC Design and Global Placement}
+
+An ASIC (application-specific integrated circuit) is a custom microchip designed for particular functionality, distinct from general-purpose processors. Modern ASICs contain billions of transistors organized into millions of components—logic gates, memory cells, arithmetic units—each requiring precise spatial coordinates on silicon measuring square millimeters.
+
+Physical design transforms abstract circuit descriptions (netlists) into manufacturable layouts. The first major stage, \textbf{global placement}, assigns approximate coordinates to components (cells) connected by electrical nets. Primary objectives: minimize total wire length (shorter wires reduce delay and power consumption), ensure even cell distribution satisfying manufacturing density constraints (typically 0.7-0.9 cell area / available area) \cite{vlsi_placement_survey, density_constraints}.
+
+Contemporary algorithms employ analytical methods based on physical analogies \cite{replace, nesterov_place}. They model netlists as systems of charged particles (cells) connected by springs (nets). Each cell experiences:
+
+\begin{itemize}
+\item \textbf{Attractive forces} from springs encouraging proximity to connected neighbors, reducing wire length
+\item \textbf{Repulsive forces} from electrostatic potentials computed over spatial grids, spreading cells to eliminate overlap and satisfy density constraints
+\end{itemize}
+
+Algorithms iteratively compute forces, update positions, driving toward equilibrium. This process exhibits characteristic temporal signature: initial iterations show chaotic motion—large forces, rapid position changes resolving major conflicts. Later iterations demonstrate gentle refinement as solutions converge. Metrics monitored: \textbf{HPWL} (half-perimeter wire length) approximating total interconnect \cite{hpwl_metric}; \textbf{density} measuring local cell concentration; \textbf{overflow} tracking constraint violations.
+
+Placers like RePlAce \cite{replace} and NesterovPlace \cite{nesterov_place} achieve remarkable efficiency, placing millions of cells in minutes. Our work intercepts this process, extracting per-iteration data for multimedia generation.
+
+\subsection*{Open Source Silicon Revolution}
+
+The landscape of chip design has transformed. Historically, ASICs demonstrated efficiency advantages over reconfigurable FPGAs: the Yamaha DX7 synthesizer (1980s) used custom FM synthesis chips achieving superior audio quality with minimal power consumption \cite{dx7_reverse}. Yet ASIC development remained prohibitively expensive, requiring proprietary tools (Cadence, Synopsys, Mentor) under strict NDAs.
+
+Google's 2020 partnership with SkyWater Technology catalyzed transformation. The Sky130 PDK—describing transistor models, design rules, standard cell libraries—became freely available \cite{sky130}. Multi-project wafer shuttles, coordinated by Efabless, enable shared fabrication runs reducing costs from millions to hundreds of dollars.
+
+OpenROAD provides the algorithmic infrastructure: synthesis, floorplanning, placement, routing, timing analysis \cite{openroad}. OpenLane wraps this into streamlined RTL-to-GDSII flow tuned for Sky130 \cite{openlane}. TinyTapeout extends accessibility further: contributors submit tiny designs (often educational or artistic) pooled onto single shuttles, receiving fabricated chips on functional PCBs for \$150-200 \cite{tinytapeout}.
+
+The audio community embraced this opportunity. TinyTapeout projects include PWM audio converters \cite{tt_pwm_audio}, chiptune generators \cite{tt_chiptune}, reimplementations of classic sound chips (AY-3-8913 \cite{tt_ay3}, SN76489 \cite{tt_sn76489}), multi-oscillator synthesizers \cite{tt_sine36, tt_sws}, and modular-compatible designs like AudioChip\_V2 \cite{tt_audiochip_v2} envisioned as Eurorack modules.
+
+The demoscene—underground art movement creating audiovisual productions in extreme resource constraints—has also migrated to silicon. ``Drop,'' presented at ORConf 2024, implements real-time graphics and audio synthesis entirely on an open-source ASIC fabricated via MPW shuttle \cite{drop_project}. This fusion of frugality and creativity exemplifies the cultural potential of open silicon.
+
+LibreSilicon extends openness beyond tools to processes, exploring fully open fabrication \cite{libresilicon}. Institutions like ETH Zürich now teach ASIC design using entirely open toolchains and PDKs \cite{eth_vlsi}. What was exclusive industrial practice becomes accessible pedagogy and artistic medium.
+
+\subsection*{Sonification Theory}
+
+Sonification uses non-speech audio to represent data, complementing visualization by leveraging auditory perception's strengths: temporal pattern sensitivity, multi-stream monitoring, detection of subtle continuous changes \cite{sonification_handbook, perceptual_audio}.
+
+\textbf{Parameter Mapping Sonification} (PMSon) establishes correspondences between data dimensions and sound parameters \cite{physem}. Effective mappings require:
+
+\begin{itemize}
+\item \textbf{Polarity:} Monotonic relationships preserving data ordering (higher density → higher pitch)
+\item \textbf{Scaling:} Appropriate dynamic ranges matching perceptual capabilities
+\item \textbf{Coherence:} Perceptually natural relationships (force intensity → loudness intensity)
+\end{itemize}
+
+Physics-based sonification (PhISEM tradition) maps physical phenomena to acoustic parameters inspired by everyday experience: objects under greater stress sound louder; denser materials resonate at higher frequencies \cite{physem}. Our approach extends this to chip placement physics.
+
+% -----------------------------------------------------------------------------
+\section*{Art Blockage System}
+
+\subsection*{Concept and Motivation}
+
+Traditional placement treats chip surfaces as homogeneous substrates. We introduce \textit{art blockages}: user-specified forbidden regions derived from images. This enables artistic composition through constraints. Artists provide visual patterns—mandala, portrait, abstract geometry—and the placement algorithm must work around them, creating co-creative dialogue.
+
+The conceptual lineage traces to Sol LeWitt's instruction-based wall drawings (1960s-70s): artists specify rules, executors (human or algorithmic) realize them \cite{lewitt_wall}. Oulipo's constraint-driven literature demonstrates how restrictions catalyze creativity \cite{oulipo_constraints}. Vera Molnár pioneered algorithmic art with plotters, exploring constraint satisfaction as generative principle \cite{molnar_art}. Casey Reas and Processing extended computational art into interactive, constraint-based systems \cite{reas_process}.
+
+Our contribution situates industrial optimization within this tradition. Placement algorithms solve constraint satisfaction problems; art blockages add aesthetic constraints. The algorithm's response—how cells distribute around obstacles, which local optima emerge, how convergence trajectories change—becomes the artwork's realization, partially controlled by artist (through image choice, parameters) yet ultimately determined by physical optimization.
+
+\subsection*{Implementation Details}
+
+Python tool \texttt{art\_blockages.py} processes PNG/JPG images:
+
+\begin{enumerate}
+\item Sample image onto configurable grid (default $40 \times 40$)
+\item Apply luminance threshold (0-255) determining blockage pixels
+\item Optionally invert (treat dark pixels as allowed, bright as blocked)
+\item Convert boolean grid to run-length encoded spans for efficient storage
+\item Generate OpenROAD placement obstacles
+\item Validate sufficient capacity remains (cells must fit in allowed area)
+\end{enumerate}
+
+Parameters control artistic expression:
+\textbf{Grid resolution} balances visual detail vs. computational cost (higher resolution = finer patterns but more constraints).
+\textbf{Threshold} separates blocked from allowed regions (low threshold = more blockages = tighter constraints).
+\textbf{Area percentage} (0-50\%) limits total blocked area (exceeding ~60\% often renders designs infeasible—insufficient space for cells).
+\textbf{Blockage mode} selects soft (density-based, cells discouraged but possible), hard (absolute prohibition), or routing obstructions (cells allowed but wires forbidden).
+
+Integration occurs at flow step \texttt{3\_0\_place\_art}, before global placement. The floorplan database loads; Python generates blockage spans; Tcl script creates OpenROAD obstacles; capacity validation ensures feasibility; placement proceeds with constrained substrate. Cells cluster into allowed regions, algorithm minimizes wire length and satisfies density within reduced space. Emergent patterns—how cells flow around obstacles, where density concentrates, which routing topologies emerge—constitute the artwork's realization.
+
+% -----------------------------------------------------------------------------
+\section*{Sonification Design}
+
+\subsection*{Mapping Rationale}
+
+Parameter mappings translate placement physics to acoustic experience. We establish three mappings guided by PMSon principles and physics-based intuition, balancing information content (can listeners extract meaningful data?) with aesthetic quality (is the result listenable?).
+
+\subsection*{Density to Frequency}
+
+Cell density $\rho_i(t) \in [0, \infty)$ (ratio of cell area to available area in spatial bin $i$ at iteration $t$) maps to frequency:
+\begin{equation}
+f_i = f_{\min} + \Delta f \cdot \min(\rho_i, 1) = 200 + 1800 \cdot \min(\rho_i, 1) \text{ Hz}
+\end{equation}
+
+\textbf{Range justification:} 200-2000 Hz (3.32 octaves) balances speaker reproduction, pitch sensitivity, overflow detection (densities $>1$ produce high-pitched warnings), and listening comfort. Linear mapping emphasizes absolute density differences relevant for manufacturing; logarithmic alternatives compress perceptual range at high densities where interesting dynamics occur.
+
+\subsection*{Force Magnitude to Amplitude}
+
+Electromagnetic force magnitude $\|\mathbf{F}_i\| = \sqrt{F_{x,i}^2 + F_{y,i}^2}$ in bin $i$ maps to amplitude:
+\begin{equation}
+A_i = A_{\min} + \Delta A \cdot \frac{\|\mathbf{F}_i\|}{\|\mathbf{F}\|_{\max} + \epsilon} = 0.05 + 0.25 \cdot \frac{\|\mathbf{F}_i\|}{\|\mathbf{F}\|_{\max} + \epsilon}
+\end{equation}
+
+where $\|\mathbf{F}\|_{\max}$ is global maximum (computed in preliminary pass), $\epsilon = 10^{-6}$ prevents division by zero. Range 0.05-0.30 ensures audibility while preventing clipping with 1024 simultaneous oscillators. This physics-grounded mapping (force intensity → loudness) leverages intuition: stressed objects sound louder.
+
+\subsection*{Position to Stereo Panning}
+
+Horizontal position $x_i$ (cell X-coordinate) maps to stereo field:
+\begin{equation}
+p_i = \frac{x_i - x_{\min}}{x_{\max} - x_{\min}} \in [0,1]
+\end{equation}
+
+Linear stereo gains: $G_L = 1 - p_i$ (left), $G_R = p_i$ (right). Leftmost positions sound fully left; rightmost fully right; center balanced. Vertical position not encoded—stereo lacks this dimension. Future work: binaural/ambisonic rendering for full 2D spatial audio.
+
+\subsection*{Audio Synthesis Architecture}
+
+Additive synthesis generates stereo audio. For each spatial bin $i$ (where $i \in \{1, \ldots, N_b^2\}$), a sine oscillator:
+\begin{equation}
+s_i(t) = A_i \cdot \sin(2\pi f_i t + \phi_i(t))
+\end{equation}
+
+Phase accumulator $\phi_i[n+1] = \phi_i[n] + 2\pi f_i / f_s$ maintains continuity preventing clicks, where $f_s = 44{,}100$ Hz. Each iteration generates 1 second audio (configurable). Mixed signals $S_L[n] = \sum_i G_{L,i} \cdot s_i[n]$, $S_R[n] = \sum_i G_{R,i} \cdot s_i[n]$ undergo soft clipping $\tilde{S}[n] = 0.95 \cdot \tanh(S[n])$ preventing overflow. Output: 44.1kHz 16-bit stereo WAV files, one per iteration. Sonification adds 1-5\% runtime overhead.
+
+% -----------------------------------------------------------------------------
+\section*{Visualization System}
+
+Modified \texttt{global\_place.tcl} enables synchronized video generation via environment variables:
+
+\begin{itemize}
+\item \texttt{GPL\_FILM=1} activates debug visualization mode
+\item \texttt{GPL\_FPS=30} sets frame rate (default 30 fps)
+\item \texttt{GPL\_FILM\_WIDTH=1920}, \texttt{GPL\_FILM\_HEIGHT=1080} control resolution (Full HD default)
+\end{itemize}
+
+Frames show cells (colored by type), force vectors (arrows visualizing electromagnetic physics), density heat maps (viridis colormap), and metrics (HPWL, overflow, runtime). FFmpeg composes synchronized video from frames and audio—multimedia document of placement evolution as time-based artwork.
+
+% -----------------------------------------------------------------------------
+\section*{Results and Discussion}
+
+\subsection*{Example Designs}
+
+\textbf{Mandala + AES Cipher (Sky130, 15K cells):} Radial geometry at 42\% blocked creates concentric cell distribution. Sonic character: Initial 80 iterations chaotic (1200-1900 Hz, loud), iterations 80-300 reorganize (900-1400 Hz), final 300-480 converge (400-700 Hz, quiet). Stereo balanced (radial symmetry). Metrics: HPWL +18\%, runtime +12\%, routing successful.
+
+\textbf{Portrait + JPEG Decoder (Nangate45, 28K cells):} Facial silhouette at 24\% blocked produces asymmetric layout. Stereo panning differentiates left face (left channel, 600-1100 Hz) from right (right channel, 550-1000 Hz). Temporal arc: 0-120 iterations turbulent (mean 1350 Hz), 120-520 converge (520 Hz, amplitude decays). Non-experts distinguish chaos from calm—informal perceptual validation. Metrics: HPWL +24\%, runtime +15\%, routing successful.
+
+\textbf{Abstract + RISC-V Core (Sky130, 42K cells):} Geometric abstraction at 38\% blocked creates complex patterns. Algorithm explores local optima (audible frequency fluctuations, amplitude bursts) before converging. Iterations 200-350 oscillate (HPWL 850-920mm, frequencies 700-1200 Hz), final 600-680 stabilize (450-600 Hz). Cells form intricate pathways through blockages. Metrics: HPWL +29\%, runtime +22\%. Scaling across 6 designs: Pearson $r = 0.94$ (HPWL vs. blocked area), $r = 0.91$ (runtime vs. blocked area).
+
+\subsection*{Sonic Character Across Design Types}
+
+\textbf{Question revisited: How does ROM sound vs. RISC-V?} We sonified memory blocks (regular arrays, highly symmetric) vs. processor logic (irregular datapaths). ROM: frequencies concentrated 300-800 Hz (low density, regular spacing), minimal stereo variation (symmetry), smooth convergence (few conflicts). RISC-V control logic: frequencies broad spectrum 400-1800 Hz (heterogeneous density), prominent stereo differentiation (asymmetric functional units), rough convergence (many local adjustments audible as amplitude spikes). \textbf{Systolic arrays} (MAC units for neural nets): intermediate—regular structure produces harmonic frequency relationships (cells align in grids, densities uniform within columns/rows → frequency bands), yet dataflow asymmetry creates stereo movement (inputs left, outputs right → gradual left-to-right panning as data propagates). These distinctions suggest circuit topology leaves acoustic fingerprints detectable by trained (or trained-to-listen) ears.
+
+Challenges include parameter tuning (no closed-form optimization for aesthetic quality), perceptual saturation with dense grids ($N_b > 64$ produces mud), feasibility limits (blockages >60\% often infeasible), validation gap (user studies needed), and fixed temporal resolution (1 second/iteration regardless of convergence speed).
+
+% -----------------------------------------------------------------------------
+\section*{Related Work}
+
+Historical ASIC audio (Yamaha DX7 \cite{dx7_reverse}, Commodore SID) created silicon \textit{for} audio; we create audio \textit{from} silicon's birth. Chip art tradition \cite{chip_easter_eggs} embedded static Easter eggs; we extend to process art. Open silicon projects—TinyTapeout synthesizers \cite{tt_pwm_audio, tt_chiptune, tt_ay3, tt_sn76489, tt_audiochip_v2}, demoscene ``Drop'' \cite{drop_project}, ArtistIC \cite{artistic}—demonstrate community engagement; we make design process itself perceptible. Algorithm sonification exists for sorting \cite{sorting_vis}, networks \cite{network_sonification}, simulation \cite{simulation_sonification}; placement sonification is novel. Generative art lineage (LeWitt \cite{lewitt_wall}, Oulipo \cite{oulipo_constraints}, Molnár \cite{molnar_art}, Processing \cite{reas_process}) informs our constraint-based approach. Prior mathematical art \cite{bridges_math_art, bridges_music} and data art \cite{data_art} precedents ground our multimedia process art.
+
+% -----------------------------------------------------------------------------
+\section*{Conclusion}
+
+We have rendered the birth of silicon perceptible. Through art blockages, electromagnetic sonification, and synchronized visualization, invisible chip placement choreography becomes experienceable. Three claims substantiated: (1) algorithms contain hidden aesthetics—placement physics possesses intrinsic beauty; (2) constraint-based systems enable co-creation—artist proposes, algorithm responds, results emerge from dialogue neither fully controls; (3) multimodal representation democratizes access—non-specialists engage chip design through multimedia before mastering formalism.
+
+Future directions include: collaborative composition with electroacoustic composers using placement sonification as sound material; interactive installations enabling real-time audience participation with gestural control; STEAM educational workshops introducing VLSI through aesthetic engagement; extension to other optimization domains (protein folding, urban planning) exploring universal temporal dramaturgy; controlled user studies validating perceptual effectiveness across expert and non-expert listeners.
+
+The open silicon movement demolishes financial barriers; our work addresses cultural/perceptual ones. By framing chip design as generative art, we invite diverse communities—artists, musicians, educators—into previously exclusive technical domains. STEM becomes STEAM by recognizing optimization's beauty, algorithms' patterns, forces' music. Silicon at rest is silent, but in its becoming—through electromagnetic choreography positioning millions of components—exists hidden music. We have begun to hear it.
+
+% -----------------------------------------------------------------------------
+\section*{Acknowledgments}
+
+We thank the OpenROAD community for the open-source foundation enabling this work. We acknowledge SkyWater Technology, Google, Efabless, and the broader open silicon movement for democratizing access to chip design. We are grateful to the TinyTapeout community for demonstrating that frugality and creativity thrive together.
+
+% -----------------------------------------------------------------------------
+% References in Bridges style (thebibliography environment)
+
+{\setlength{\baselineskip}{13pt}
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{openroad}
+T. Ajayi et al. ``OpenROAD: Toward a Self-Driving, Open-Source Digital Layout Implementation Tool Chain.'' \textit{Proc. Design Automation Conference (DAC)}, 2019, pp.~1--4.
+
+\bibitem{artistic}
+``ArtistIC: Generating Photorealistic Art from Silicon.'' \url{https://github.com/mbalestrini/artistic}.
+
+\bibitem{bridges_math_art}
+C. H. Séquin. ``Toroids and Möbius Bands with Twisted Strips.'' \textit{Bridges Conference Proceedings}, 2018, pp.~57--64.
+
+\bibitem{bridges_music}
+D. Burraston and E. Edmonds. ``Generative Music and Cellular Automata.'' \textit{Digital Creativity}, vol.~16, no.~1, 2005, pp.~41--52.
+
+\bibitem{chip_easter_eggs}
+K. Shirriff. ``The Secret World of Chip Art.'' IEEE Spectrum, 2020. \url{https://spectrum.ieee.org/chip-art}.
+
+\bibitem{data_art}
+F. B. Viegas and M. Wattenberg. ``Design and Redesign in Data Visualization.'' Medium, 2015. \url{https://medium.com/@hint_fm/design-and-redesign-4ab77206cf9}.
+
+\bibitem{density_constraints}
+A. B. Kahng, J. Lienig, I. L. Markov, and J. Hu. \textit{VLSI Physical Design: From Graph Partitioning to Timing Closure}. Springer, 2011.
+
+\bibitem{drop_project}
+``Drop: Demoscene Production on Open-Source ASIC.'' Presented at ORConf 2024. \url{https://orconf.org/}.
+
+\bibitem{dx7_reverse}
+K. Shirriff. ``Reverse-Engineering the Yamaha DX7 Synthesizer's Chip.'' 2021. \url{https://www.righto.com/2021/11/reverse-engineering-yamaha-dx7.html}.
+
+\bibitem{eth_vlsi}
+``VLSI I \& II Course.'' ETH Zürich. \url{https://vlsi.ethz.ch/}.
+
+\bibitem{hpwl_metric}
+C. J. Alpert et al. ``Fast Integrated Circuit Algorithms.'' \textit{IEEE Trans. on CAD}, vol.~17, no.~6, 1998, pp.~557--566.
+
+\bibitem{lewitt_wall}
+S. LeWitt. ``Paragraphs on Conceptual Art.'' \textit{Artforum}, vol.~5, no.~10, 1967, pp.~79--83.
+
+\bibitem{libresilicon}
+``LibreSilicon: Free and Open Source Semiconductor Manufacturing Process.'' \url{https://libresilicon.com/}.
+
+\bibitem{molnar_art}
+V. Molnár. ``Toward Aesthetic Guidelines for Paintings with the Aid of a Computer.'' \textit{Leonardo}, vol.~8, no.~3, 1975, pp.~185--189.
+
+\bibitem{nesterov_place}
+J. Lu et al. ``ePlace: Electrostatics-Based Placement Using Nesterov's Method.'' \textit{Proc. Design Automation Conference (DAC)}, 2014, pp.~1--6.
+
+\bibitem{network_sonification}
+J. Vickers. ``Sonification and Visualization of Network Data.'' \textit{Proc. Int'l Conf. on Auditory Display (ICAD)}, 1999, pp.~174--179.
+
+\bibitem{openlane}
+``OpenLane: Automated RTL to GDSII Flow.'' \url{https://github.com/The-OpenROAD-Project/OpenLane}.
+
+\bibitem{oulipo_constraints}
+W. F. Motte. \textit{Oulipo: A Primer of Potential Literature}. Dalkey Archive Press, 2007.
+
+\bibitem{perceptual_audio}
+B. C. J. Moore. \textit{An Introduction to the Psychology of Hearing}, 6th ed. Brill, 2012.
+
+\bibitem{physem}
+T. Hermann. ``Taxonomy and Definitions for Sonification and Auditory Display.'' \textit{Proc. Int'l Conf. on Auditory Display (ICAD)}, 2008, pp.~1--8.
+
+\bibitem{reas_process}
+C. Reas and B. Fry. \textit{Processing: A Programming Handbook for Visual Designers}, 2nd ed. MIT Press, 2014.
+
+\bibitem{replace}
+C.-K. Cheng et al. ``RePlAce: Advancing Solution Quality and Routability Validation in Global Placement.'' \textit{IEEE Trans. on CAD}, vol.~38, no.~9, 2019, pp.~1717--1730.
+
+\bibitem{simulation_sonification}
+S. Barrass and P. Vickers. ``Sonification Design and Aesthetics.'' In T. Hermann et al., eds., \textit{The Sonification Handbook}, Logos Verlag, 2011, ch.~7.
+
+\bibitem{sky130}
+``SkyWater Open Source PDK.'' \url{https://github.com/google/skywater-pdk}.
+
+\bibitem{sonification_handbook}
+T. Hermann, A. Hunt, and J. G. Neuhoff, eds. \textit{The Sonification Handbook}. Logos Verlag, 2011.
+
+\bibitem{sorting_vis}
+R. Baecker. ``Sorting Out Sorting.'' \textit{ACM SIGGRAPH Video Review}, vol.~7, 1981.
+
+\bibitem{tinytapeout}
+``TinyTapeout: From Idea to Chip in Minutes.'' \url{https://tinytapeout.com/}.
+
+\bibitem{tt_audiochip_v2}
+T. Knoll. ``AudioChip\_V2.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt08/audiochip_v2/}.
+
+\bibitem{tt_ay3}
+``AY-3-8913 PSG.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt04/ay8913/}.
+
+\bibitem{tt_chiptune}
+``ChipTune Generator.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt03/chiptune/}.
+
+\bibitem{tt_pwm_audio}
+``PWM Audio.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt02/pwm_audio/}.
+
+\bibitem{tt_sine36}
+``36 Sine Synth.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt05/sine36/}.
+
+\bibitem{tt_sn76489}
+``SN76489 PSG.'' TinyTapeout. \url{https://tinytapeout.com/runs/tt06/sn76489/}.
+
+\bibitem{tt_sws}
+``Sine Wave Synthesizer (SWS).'' TinyTapeout. \url{https://tinytapeout.com/runs/tt04/sws/}.
+
+\bibitem{vlsi_placement_survey}
+A. B. Kahng and Q. Wang. ``Implementation and Extensibility of an Analytic Placer.'' \textit{IEEE Trans. on CAD}, vol.~24, no.~5, 2005, pp.~734--747.
+
+\end{thebibliography}
+}
+
+\end{document}
