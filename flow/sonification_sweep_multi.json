@@ -1,0 +1,36 @@
+{
+  "designs": [
+    "designs/nangate45/gcd/config.mk",
+    "designs/asap7/ibex/config.mk",
+    "designs/sky130hd/aes/config.mk"
+  ],
+  "engine_maps": [
+    {
+      "cells": "layered",
+      "filler": "drone",
+      "field": "directional",
+      "bins": "layered"
+    },
+    {
+      "cells": "fm",
+      "filler": "percussive",
+      "field": "fm",
+      "bins": "directional"
+    }
+  ],
+  "waveforms": ["directional", "triangle"],
+  "y_octaves": [1.5, 3.0],
+  "spectral_mixes": [0.0, 0.7],
+  "base_dir": "/tmp/sonif_multi",
+  "fps": 45,
+  "or_args": "-gui",
+  "clean_first": true,
+  "base_midi": [24],
+  "cells": 1,
+  "max_cell_voices": [400, 800],
+  "force_weights": [1.0],
+  "filler_weights": [1.0],
+  "inst_weights": [1.0],
+  "wav_split": true,
+  "concat": true
+}

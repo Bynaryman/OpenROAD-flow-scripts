@@ -7,6 +7,7 @@ Defaults target gcd on nangate45 with a small waveform/Y-octave/spectral grid.
 """
 
 import argparse
+import hashlib
 import itertools
 import json
 import os
@@ -57,7 +58,7 @@ def main():
   parser.add_argument("--designs",
                       default="designs/nangate45/gcd/config.mk",
                       help="Comma-separated DESIGN_CONFIG paths.")
-  # Keep sweep small: default varies only two audio params (edge bias, cell voices)
+  # Keep sweep small: default varies only two audio params
   parser.add_argument("--waveforms",
                       default="directional",
                       help="Comma-separated waveform modes.")
@@ -98,12 +99,12 @@ def main():
   parser.add_argument("--cells",
                       default="1",
                       help="Enable per-cell oscillators (0/1).")
-  parser.add_argument("--cell-edge-biases",
-                      default="1.0,1.6",
-                      help="Comma-separated biases for emphasizing border-pushed cells.")
   parser.add_argument("--max-cell-voices",
                       default="600,1200",
                       help="Comma-separated max oscillator counts for cell voices.")
+  parser.add_argument("--force-weights",
+                      default="1.0",
+                      help="Comma-separated weights for force/field contribution (0 to mute).")
   parser.add_argument("--filler-weights",
                       default="1.0",
                       help="Comma-separated weights for filler contribution.")
@@ -155,8 +156,8 @@ def main():
   y_octaves = cfg_list("y_octaves", parse_csv_list(args.y_octaves))
   spectral_mixes = cfg_list("spectral_mixes", parse_csv_list(args.spectral_mixes))
   base_midis = cfg_list("base_midi", parse_csv_list(args.base_midi))
-  cell_edge_biases = cfg_list("cell_edge_biases", parse_csv_list(args.cell_edge_biases))
   max_cell_voices = cfg_list("max_cell_voices", parse_csv_list(args.max_cell_voices))
+  force_weights = cfg_list("force_weights", parse_csv_list(args.force_weights))
   filler_weights = cfg_list("filler_weights", parse_csv_list(args.filler_weights))
   inst_weights = cfg_list("inst_weights", parse_csv_list(args.inst_weights))
   base_dir = Path(str(cfg_scalar("base_dir", args.base_dir)))
@@ -178,8 +179,8 @@ def main():
                         y_octaves,
                         spectral_mixes,
                         base_midis,
-                        cell_edge_biases,
                         max_cell_voices,
+                        force_weights,
                         filler_weights,
                         inst_weights,
                         engine_map_entries))
@@ -193,8 +194,8 @@ def main():
        y_oct,
        spectral_mix,
        base_midi,
-       edge_bias,
        max_voices,
+       force_weight,
        filler_weight,
        inst_weight,
        mapping_spec) in combos:
@@ -233,13 +234,14 @@ def main():
         print(f"[sweep] WARNING: mapping spec not found, using defaults: {mapping_spec}")
     map_label = "default"
     if mapping_is_inline:
-      map_label = "inline"
+      digest = hashlib.sha1(mapping_spec.encode()).hexdigest()[:8]
+      map_label = f"inline-{digest}"
     elif mapping_path:
       map_label = mapping_path.stem
 
     param_tag = sanitize_tag(
         f"map-{map_label}_wf-{waveform}_yo-{y_oct}_smix-{spectral_mix}"
-        f"_edge-{edge_bias}_voices-{max_voices}"
+        f"_voices-{max_voices}_force-{force_weight}"
         f"_inst-{inst_weight}_fill-{filler_weight}")
     out_dir = base_dir / design_tag / param_tag
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -259,10 +261,11 @@ def main():
         "GPL_SONIFICATION_MIDI_INST_FILE": str(out_dir / "placement_inst.mid"),
         "GPL_SONIFICATION_MIDI_FILLER_FILE": str(out_dir / "placement_filler.mid"),
         "GPL_SONIFICATION_MIDI_FORCE_FILE": str(out_dir / "placement_force.mid"),
+        "GPL_SONIFICATION_MIDI_DENSITY_FILE": str(out_dir / "placement_density.mid"),
         "GPL_SONIFICATION_BASE_MIDI": str(base_midi),
         "GPL_SONIFICATION_CELLS": str(cells_flag),
-        "GPL_SONIFICATION_CELL_EDGE_BIAS": str(edge_bias),
         "GPL_SONIFICATION_MAX_CELL_VOICES": str(max_voices),
+        "GPL_SONIFICATION_FORCE_WEIGHT": str(force_weight),
         "GPL_SONIFICATION_FILLER_WEIGHT": str(filler_weight),
         "GPL_SONIFICATION_INST_WEIGHT": str(inst_weight),
     })
